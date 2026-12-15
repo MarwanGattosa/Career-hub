@@ -59,3 +59,48 @@ Make sure you have [Docker](https://www.docker.com/) and Docker Compose installe
    ```bash
    git clone [https://github.com/MarwanGattosa/Career-hub.git](https://github.com/MarwanGattosa/Career-hub.git)
    cd Career-hub
+   
+   2. Prepare Environment File:
+      cp .env.example .env
+
+   3. Spin Up Containers:
+      docker-compose up -d --build
+   
+   4. Install Dependencies & Generate Key:
+    docker-compose exec app composer
+   install
+   docker-compose exec app npm install &&      docker-compose exec app npm run build
+   docker-compose exec app php artisan   key:generate
+
+   5.Import the pre-configured database
+      from the included SQL dump into the
+      container:
+     docker-compose exec -T db mysql -u root -p[YOUR_DB_PASSWORD] career < career.sql
+
+   6.Access the App:
+     Open http://localhost:8000 in your browser.
+
+   📁 Repository Structure
+
+   ├── app/                  # Core Laravel application logic (Models, Controllers, Middleware)
+├── bootstrap/            # Application bootstrap and caching configuration
+├── config/               # Application configuration files
+├── database/             # Database migrations, seeders, and factories
+├── resources/            # Views (Blade templates), CSS (Tailwind), JS assets
+├── routes/               # HTTP Web & API routes
+├── Dockerfile            # Multi-stage Docker build file
+├── docker-compose.yml    # Container definitions (App, MySQL)
+├── career.sql            # Core database dump & relational schema
+├── tailwind.config.js    # Tailwind UI styling configuration
+└── README.md             # Project documentation & guide
+
+🤝 Contributing
+Contributions are always welcome!
+​1. Fork the Project
+​2. Create your Feature Branch (git checkout -b feature/AmazingFeature)
+​3. Commit your Changes (git commit -m 'Add some AmazingFeature')
+​4. Push to the Branch (git push origin feature/AmazingFeature)
+​5. Open a Pull Request
+
+
+
